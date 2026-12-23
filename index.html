@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Puku Mundo Art">
   <meta name="twitter:description" content="Exposición de Arte Digital/Virtual">
-  <meta property="og:image" content="https://raw.githubusercontent.com/pukumundohive/galeriavirtual/refs/heads/main/portaba.jpg">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/pukumundohive/galeriavirtual/refs/heads/main/portaba.jpg">
 
   <style>
     :root {
@@ -55,7 +55,6 @@
       padding: 0 18px 64px;
     }
 
-    /* Banner y cabecera */
     .banner-wrap {
       margin: 16px 0 20px;
       border-radius: 14px;
@@ -63,11 +62,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
     }
-    .banner-wrap img {
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
+    .banner-wrap img { width: 100%; height: auto; object-fit: cover; }
 
     header {
       display: flex;
@@ -81,23 +76,10 @@
       border-radius: 14px;
       margin-bottom: 20px;
     }
-    h1 {
-      margin: 0;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -0.02em; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn, .lang-btn {
       background: var(--surface-2);
       color: var(--text);
@@ -117,7 +99,6 @@
       font-weight: 600;
     }
 
-    /* Intro y pestañas de idioma */
     .intro {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -137,7 +118,6 @@
       color: var(--muted);
     }
 
-    /* Secciones */
     section { margin-top: 34px; }
     .sec-head {
       display: flex;
@@ -152,7 +132,6 @@
     h2 { margin: 0; font-size: 1.3rem; }
     .sec-note { color: var(--muted); font-size: 0.88rem; }
 
-    /* Cuadrícula de exposiciones */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -169,37 +148,83 @@
       color: var(--text);
       transition: transform 0.2s, border-color 0.2s;
     }
-    .expo-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent);
+    .expo-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .expo-thumb { aspect-ratio: 16 / 10; background: var(--surface-2); overflow: hidden; }
+    .expo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .expo-body { padding: 12px 14px; font-size: 0.94rem; font-weight: 600; }
+    .expo-meta { display: block; margin-top: 4px; font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+
+    /* Galería Virtual (Emaze + Reveron Expo) */
+    .virtual-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      align-items: start;
     }
-    .expo-thumb {
-      aspect-ratio: 16 / 10;
-      background: var(--surface-2);
+    @media (max-width: 820px) {
+      .virtual-panel { grid-template-columns: 1fr; }
+    }
+    .emaze-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
       overflow: hidden;
+      background: #000;
+      border: 1px solid var(--border);
     }
-    .expo-thumb img {
+    .emaze-frame iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      border: 0;
     }
-    .expo-body {
-      padding: 12px 14px;
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
-    .expo-meta {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.78rem;
-      font-weight: 400;
+    .emaze-powered {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
       color: var(--muted);
     }
+    .emaze-powered img { height: 22px; width: auto; }
+    .art-piece-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .art-piece-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .art-piece-info { padding: 14px; }
+    .art-piece-info h3 { margin: 0 0 10px; font-size: 1rem; }
+    .pill-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill-links a {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 0.86rem;
+    }
+    .pill-links a:hover { border-color: var(--accent); color: var(--accent); }
 
     /* Videos */
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 16px;
       align-items: start;
     }
@@ -217,24 +242,46 @@
       overflow: hidden;
       background: #000;
     }
-    .video-frame.vertical {
+    .video-frame.vertical,
+    .video-frame.ig {
       aspect-ratio: 9 / 16;
       max-width: 360px;
       margin: 0 auto;
     }
-    .video-frame iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-cap { margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
+    .video-title { display: block; color: var(--text); font-weight: 600; margin-bottom: 6px; }
+    .video-btn {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-size: 0.84rem;
     }
-    .video-cap {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--muted);
+    .video-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Lista visible completa de 20 exposiciones */
+    .links-grid-20 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
-    .video-cap a { display: inline-block; margin-top: 4px; }
+    .links-grid-20 li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .links-grid-20 a { text-decoration: none; display: block; }
+    .links-grid-20 a:hover { text-decoration: underline; }
 
     /* Directorio y aliados */
     .dir-grid {
@@ -248,21 +295,9 @@
       border-radius: 12px;
       padding: 16px;
     }
-    .dir-box h3 {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      color: var(--accent);
-    }
-    .dir-box ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .dir-box li {
-      margin: 6px 0;
-      font-size: 0.9rem;
-      word-break: break-word;
-    }
+    .dir-box h3 { margin: 0 0 10px; font-size: 1rem; color: var(--accent); }
+    .dir-box ul { list-style: none; margin: 0; padding: 0; }
+    .dir-box li { margin: 6px 0; font-size: 0.9rem; word-break: break-word; }
 
     .logos-grid {
       display: grid;
@@ -280,28 +315,7 @@
       border-radius: 12px;
       min-height: 105px;
     }
-    .logo-card img {
-      max-height: 68px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    details.all-links {
-      margin-top: 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-    }
-    details.all-links summary {
-      cursor: pointer;
-      font-weight: 600;
-    }
-    details.all-links ul {
-      margin: 12px 0 0;
-      padding-left: 20px;
-    }
-    details.all-links li { margin: 6px 0; font-size: 0.92rem; }
+    .logo-card img { max-height: 68px; width: auto; object-fit: contain; }
 
     footer {
       margin-top: 40px;
@@ -340,14 +354,48 @@
     <div class="intro" id="intro-es">
       <p><strong>PukuSaludos ·</strong> Les presento una página web artística de los estudiantes de <strong>UNEARTE — CECA Armando Reverón</strong>, en Caracas, Venezuela.</p>
       <p>Hola a todos, mi nombre es <strong>Nahu Padilla</strong> y soy profesor en UNEARTE. Aquí reunimos exposiciones publicadas en <strong>Hive Blockchain</strong> (comunidad <em>Alien Art Hive</em> y espacios aliados), construidas con distintas técnicas y estilos.</p>
-      <div class="tip"><strong>Instrucciones:</strong> haz clic en cualquier tarjeta para abrir la exposición en una pestaña nueva.</div>
+      <div class="tip"><strong>Instrucciones:</strong> haz clic en cualquier tarjeta para abrir la exposición en una pestaña nueva, o usa el botón de Play en la Galería Virtual para iniciar el recorrido.</div>
     </div>
 
     <div class="intro" id="intro-en" hidden>
       <p><strong>PukuGreetings ·</strong> A virtual art showroom by students from <strong>UNEARTE — CECA Armando Reverón</strong>, Caracas, Venezuela.</p>
       <p>Hi, I'm <strong>Nahu Padilla</strong>, a professor at UNEARTE. These exhibitions are published on <strong>Hive Blockchain</strong> (Alien Art Hive community and partner spaces) across different techniques and styles.</p>
-      <div class="tip"><strong>Instructions:</strong> click any card to open the art showroom in a new tab.</div>
+      <div class="tip"><strong>Instructions:</strong> click any card to open the art showroom in a new tab, or press Play on the Virtual Gallery to begin.</div>
     </div>
+
+    <!-- Integración de Galería Virtual (Emaze + Reveron Art Expo) -->
+    <section id="galeria-virtual">
+      <div class="sec-head">
+        <h2>Galería Virtual (Emaze)</h2>
+        <span class="sec-note">Recorrido interactivo · Reverón Art Expo</span>
+      </div>
+      <div class="virtual-panel">
+        <div>
+          <div class="emaze-frame">
+            <iframe src="https://app.emaze.com/@ALFRIRWWR/uneartereveron1" title="Galería Virtual UNEARTE Reverón" allowfullscreen></iframe>
+          </div>
+          <div class="emaze-powered">
+            <span>Haz clic en el botón de Play de la Galería para iniciar el recorrido.</span>
+            <a href="https://www.emaze.com" target="_blank" rel="noopener">
+              <img src="https://resources.emaze.com/mypres/css/images/embed.png" alt="Powered by emaze">
+            </a>
+          </div>
+        </div>
+        <div class="art-piece-card">
+          <a href="https://linktr.ee/Pukumundo" target="_blank" rel="noopener">
+            <img src="https://i.ibb.co/Q5Q3qF0/logo.png" alt="Reveron Art Expo Link">
+          </a>
+          <div class="art-piece-info">
+            <h3>Reveron Art Expo Link</h3>
+            <div class="pill-links">
+              <a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-armando-reveron-reinterpretation-art-nahupuku-puku-2025" target="_blank" rel="noopener">Link 1 · PeakD</a>
+              <a href="https://www.emaze.com/@ALFRIRWWR/uneartereveron1" target="_blank" rel="noopener">Link 2 · Emaze</a>
+              <a href="https://pukumundohive.github.io/art/" target="_blank" rel="noopener">Link 3 · Art Site</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Lenguaje Plástico 1 y 2 -->
     <section id="lenguaje-plastico">
@@ -442,6 +490,52 @@
       </div>
     </section>
 
+    <!-- Registros audiovisuales en Instagram -->
+    <section id="instagram-muestra">
+      <div class="sec-head">
+        <h2>Registros audiovisuales en Instagram</h2>
+        <span class="sec-note">Muestra · @nahupadilla_rrii</span>
+      </div>
+      <div class="ig-grid">
+        <div class="video-card">
+          <div class="video-frame ig">
+            <iframe src="https://www.instagram.com/reel/DZ8cWDLNWKX/embed/" title="Arte Étnico — Instagram" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-cap">
+            <span class="video-title">Arte Étnico</span>
+            <a class="video-btn" href="https://www.instagram.com/nahupadilla_rrii/reel/DZ8cWDLNWKX/" target="_blank" rel="noopener">Abrir en Instagram</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-frame ig">
+            <iframe src="https://www.instagram.com/reel/DZzySQIOnpK/embed/" title="Arte de Egipto — Instagram" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-cap">
+            <span class="video-title">Arte de Egipto</span>
+            <a class="video-btn" href="https://www.instagram.com/nahupadilla_rrii/reel/DZzySQIOnpK/" target="_blank" rel="noopener">Abrir en Instagram</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-frame ig">
+            <iframe src="https://www.instagram.com/reel/DZr-EG6uUFR/embed/" title="Arte Africano — Instagram" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-cap">
+            <span class="video-title">Arte Africano</span>
+            <a class="video-btn" href="https://www.instagram.com/nahupadilla_rrii/reel/DZr-EG6uUFR/" target="_blank" rel="noopener">Abrir en Instagram</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-frame ig">
+            <iframe src="https://www.instagram.com/p/DZkZO0vO8tD/embed/" title="Arte Ruso — Instagram" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-cap">
+            <span class="video-title">Arte Ruso</span>
+            <a class="video-btn" href="https://www.instagram.com/p/DZkZO0vO8tD/" target="_blank" rel="noopener">Abrir en Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Teoría del Color -->
     <section id="teoria-color">
       <div class="sec-head">
@@ -480,7 +574,7 @@
       </div>
     </section>
 
-    <!-- Cierres especiales 2025 + Emaze -->
+    <!-- Cierres especiales 2025 + Lista visible de 20 enlaces -->
     <section id="especiales-2025">
       <div class="sec-head">
         <h2>Reinterpretando al S. XXI / Color — UNEARTE 2025</h2>
@@ -507,31 +601,32 @@
         </div>
       </div>
 
-      <details class="all-links">
-        <summary>Ver lista completa de enlaces a exposiciones virtuales (20)</summary>
-        <ul>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/dragons-art-expo-showroom-my-university-unearte-students-making-dragons-nahupuku-puku-2024" target="_blank" rel="noopener">Dragons Art Expo Showroom - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-egyptian-art-nahupuku-puku-2024" target="_blank" rel="noopener">Egyptian Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-native-ethnic-art-nahupuku-puku-2024" target="_blank" rel="noopener">Native Ethnic Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-classical-greek-and-roman-art-nahupuku-puku-2024" target="_blank" rel="noopener">Classical Greek and Roman Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-renaissance-art-leonardo-da-vinci-nahupuku-puku-2024" target="_blank" rel="noopener">Renaissance Art (Leonardo da Vinci) - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-mannerism-art-nahupuku-puku-2024" target="_blank" rel="noopener">Mannerism Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-baroque-art-nahupuku-puku-2025" target="_blank" rel="noopener">Baroque Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-avant-garde-art-nahupuku-puku-2025" target="_blank" rel="noopener">Avant-Garde Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-armando-reveron-reinterpretation-art-nahupuku-puku-2025" target="_blank" rel="noopener">Armando Reveron Art Expo - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-s-xix-art-nahupuku-puku-2025" target="_blank" rel="noopener">S. XXI Art Expo - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/@hive-142415/art-pieces-for-the-future-memoirs-hive-nftshowroom-art-expo-in-the-national-beaux-arts-museum-caracas-pukumundo-team" target="_blank" rel="noopener">Art Pieces for the Future - MBA Caracas</a></li>
-          <li><a href="https://peakd.com/@nahupuku/future-memoirs-artexpo-hive-and-nftshowroom-in-mba-by-artists-from-aveledo--unearte-by-nahupuku" target="_blank" rel="noopener">Future Memoirs Art Expo - MBA Caracas</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-red-color-art-nahupuku-puku-2024" target="_blank" rel="noopener">Red Color Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-blue-color-art-nahupuku-puku-2024" target="_blank" rel="noopener">Blue Color Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-yellow-color-art-nahupuku-puku-2024" target="_blank" rel="noopener">Yellow Color Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-purple-color-art-nahupuku-puku-2024" target="_blank" rel="noopener">Purple Color Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-orange-color-art-nahupuku-puku-2025" target="_blank" rel="noopener">Orange Color Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-green-color-art-nahupuku-puku-2025" target="_blank" rel="noopener">Green Color Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-colors-theory-final-art-nahupuku-puku-2025" target="_blank" rel="noopener">Final Artworks Color Theory Art - UNEARTE Students</a></li>
-          <li><a href="https://peakd.com/hive-158694/@nahupuku/unearte-students-art-exposition-final-artworks-26-022025-by-nahupuku" target="_blank" rel="noopener">Unearte Students Art Exposition - Final Artworks: 26/02/2025 - UNEARTE Students</a></li>
-        </ul>
-      </details>
+      <div class="sec-head" style="margin-top:26px">
+        <h2>Lista completa de enlaces a exposiciones virtuales (20)</h2>
+        <span class="sec-note">Acceso directo</span>
+      </div>
+      <ul class="links-grid-20">
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/dragons-art-expo-showroom-my-university-unearte-students-making-dragons-nahupuku-puku-2024" target="_blank" rel="noopener">Dragons Art Expo Showroom - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-egyptian-art-nahupuku-puku-2024" target="_blank" rel="noopener">Egyptian Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-native-ethnic-art-nahupuku-puku-2024" target="_blank" rel="noopener">Native Ethnic Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-classical-greek-and-roman-art-nahupuku-puku-2024" target="_blank" rel="noopener">Classical Greek and Roman Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-renaissance-art-leonardo-da-vinci-nahupuku-puku-2024" target="_blank" rel="noopener">Renaissance Art (Leonardo da Vinci) - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-mannerism-art-nahupuku-puku-2024" target="_blank" rel="noopener">Mannerism Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-baroque-art-nahupuku-puku-2025" target="_blank" rel="noopener">Baroque Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-avant-garde-art-nahupuku-puku-2025" target="_blank" rel="noopener">Avant-Garde Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-armando-reveron-reinterpretation-art-nahupuku-puku-2025" target="_blank" rel="noopener">Armando Reveron Art Expo - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-s-xix-art-nahupuku-puku-2025" target="_blank" rel="noopener">S. XXI Art Expo - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/@hive-142415/art-pieces-for-the-future-memoirs-hive-nftshowroom-art-expo-in-the-national-beaux-arts-museum-caracas-pukumundo-team" target="_blank" rel="noopener">Art Pieces for the Future - MBA Caracas</a></li>
+        <li><a href="https://peakd.com/@nahupuku/future-memoirs-artexpo-hive-and-nftshowroom-in-mba-by-artists-from-aveledo--unearte-by-nahupuku" target="_blank" rel="noopener">Future Memoirs Art Expo - MBA Caracas</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-red-color-art-nahupuku-puku-2024" target="_blank" rel="noopener">Red Color Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-blue-color-art-nahupuku-puku-2024" target="_blank" rel="noopener">Blue Color Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-yellow-color-art-nahupuku-puku-2024" target="_blank" rel="noopener">Yellow Color Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-purple-color-art-nahupuku-puku-2024" target="_blank" rel="noopener">Purple Color Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-orange-color-art-nahupuku-puku-2025" target="_blank" rel="noopener">Orange Color Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-green-color-art-nahupuku-puku-2025" target="_blank" rel="noopener">Green Color Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-colors-theory-final-art-nahupuku-puku-2025" target="_blank" rel="noopener">Final Artworks Color Theory Art - UNEARTE Students</a></li>
+        <li><a href="https://peakd.com/hive-158694/@nahupuku/unearte-students-art-exposition-final-artworks-26-022025-by-nahupuku" target="_blank" rel="noopener">Unearte Students Art Exposition - Final Artworks: 26/02/2025 - UNEARTE Students</a></li>
+      </ul>
     </section>
 
     <!-- Enlaces y aliados -->
@@ -591,7 +686,7 @@
       </div>
 
       <div class="logos-grid">
-        <a class="logo-card" href="https://peakd.com/@nahupuku/posts" target="_blank" rel="noopener"><img src="https://i.ibb.co/PZcghQZN/pro.jpg" alt="Nahu Padilla Posts"></a>
+        <a class="logo-card" href="https://peakd.com/@nahupuku/posts" target="_blank" rel="noopener"><img src="https://images.hive.blog/p/5s4dzRwnVbzGY5ssnCE4wXzkeAEXyVtgk1ApQTwHMTp6y5PvEo1yennBEvjYMMW9KCNUWTm5YDHNyVuuaCfY1269fauttJWmxdaQUVBNcCWQN8HYg3zJTiAo88VQvc7NFV2TyM4DVYjTcS6fi8TzcDbzu3pTQRihYpGLeAa?format=match&mode=fit&width=1536" alt="Nahu Padilla Posts — Puku"></a>
         <a class="logo-card" href="https://linktr.ee/Pukumundo" target="_blank" rel="noopener"><img src="https://i.ibb.co/ZpTYPKtj/banner.png" alt="PukuMundo"></a>
         <a class="logo-card" href="https://www.instagram.com/cecareveron" target="_blank" rel="noopener"><img src="https://i.ibb.co/5XPtmjYk/cecareveron.jpg" alt="CECA Armando Reverón"></a>
         <a class="logo-card" href="https://unearte.edu.ve/" target="_blank" rel="noopener"><img src="https://i.ibb.co/45Th1YM/unearte-logo.png" alt="UNEARTE"></a>
