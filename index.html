@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Puku Mundo Art">
   <meta name="twitter:description" content="Exposición de Arte Digital/Virtual">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/pukumundohive/galeriavirtual/refs/heads/main/portaba.jpg">
+  <meta property="og:image" content="https://raw.githubusercontent.com/pukumundohive/galeriavirtual/refs/heads/main/portaba.jpg">
 
   <style>
     :root {
@@ -165,6 +165,9 @@
       padding: 16px;
       align-items: start;
     }
+    .virtual-panel.single {
+      grid-template-columns: 1fr;
+    }
     @media (max-width: 820px) {
       .virtual-panel { grid-template-columns: 1fr; }
     }
@@ -218,13 +221,16 @@
     /* Videos */
     .video-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       align-items: start;
     }
+    @media (max-width: 900px) {
+      .video-grid { grid-template-columns: 1fr; }
+    }
     .ig-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 16px;
       align-items: start;
     }
@@ -233,6 +239,10 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .video-frame {
       position: relative;
@@ -285,11 +295,14 @@
 
     /* Directorio y aliados */
     .dir-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 16px;
     }
     .dir-box {
+      flex: 1 1 310px;
+      max-width: 360px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -301,9 +314,12 @@
 
     .logos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 14px;
       margin-top: 16px;
+    }
+    @media (max-width: 900px) {
+      .logos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .logo-card {
       display: flex;
@@ -314,7 +330,9 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       min-height: 105px;
+      transition: transform 0.2s, border-color 0.2s;
     }
+    .logo-card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .logo-card img { max-height: 68px; width: auto; object-fit: contain; }
 
     footer {
@@ -362,40 +380,6 @@
       <p>Hi, I'm <strong>Nahu Padilla</strong>, a professor at UNEARTE. These exhibitions are published on <strong>Hive Blockchain</strong> (Alien Art Hive community and partner spaces) across different techniques and styles.</p>
       <div class="tip"><strong>Instructions:</strong> click any card to open the art showroom in a new tab, or press Play on the Virtual Gallery to begin.</div>
     </div>
-
-    <!-- Integración de Galería Virtual (Emaze + Reveron Art Expo) -->
-    <section id="galeria-virtual">
-      <div class="sec-head">
-        <h2>Galería Virtual (Emaze)</h2>
-        <span class="sec-note">Recorrido interactivo · Reverón Art Expo</span>
-      </div>
-      <div class="virtual-panel">
-        <div>
-          <div class="emaze-frame">
-            <iframe src="https://app.emaze.com/@ALFRIRWWR/uneartereveron1" title="Galería Virtual UNEARTE Reverón" allowfullscreen></iframe>
-          </div>
-          <div class="emaze-powered">
-            <span>Haz clic en el botón de Play de la Galería para iniciar el recorrido.</span>
-            <a href="https://www.emaze.com" target="_blank" rel="noopener">
-              <img src="https://resources.emaze.com/mypres/css/images/embed.png" alt="Powered by emaze">
-            </a>
-          </div>
-        </div>
-        <div class="art-piece-card">
-          <a href="https://linktr.ee/Pukumundo" target="_blank" rel="noopener">
-            <img src="https://i.ibb.co/Q5Q3qF0/logo.png" alt="Reveron Art Expo Link">
-          </a>
-          <div class="art-piece-info">
-            <h3>Reveron Art Expo Link</h3>
-            <div class="pill-links">
-              <a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-armando-reveron-reinterpretation-art-nahupuku-puku-2025" target="_blank" rel="noopener">Link 1 · PeakD</a>
-              <a href="https://www.emaze.com/@ALFRIRWWR/uneartereveron1" target="_blank" rel="noopener">Link 2 · Emaze</a>
-              <a href="https://pukumundohive.github.io/art/" target="_blank" rel="noopener">Link 3 · Art Site</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Lenguaje Plástico 1 y 2 -->
     <section id="lenguaje-plastico">
@@ -574,10 +558,44 @@
       </div>
     </section>
 
-    <!-- Cierres especiales 2025 + Lista visible de 20 enlaces -->
+    <!-- Galería Virtual (Emaze + Reveron Expo) después de Teoría del Color -->
+    <section id="galeria-virtual">
+      <div class="sec-head">
+        <h2>Galería Virtual (Emaze)</h2>
+        <span class="sec-note">Recorrido interactivo · Reverón Art Expo</span>
+      </div>
+      <div class="virtual-panel">
+        <div>
+          <div class="emaze-frame">
+            <iframe src="https://app.emaze.com/@ALFRIRWWR/uneartereveron1" title="Galería Virtual UNEARTE Reverón" allowfullscreen></iframe>
+          </div>
+          <div class="emaze-powered">
+            <span>Haz clic en el botón de Play de la Galería para iniciar el recorrido.</span>
+            <a href="https://www.emaze.com" target="_blank" rel="noopener">
+              <img src="https://resources.emaze.com/mypres/css/images/embed.png" alt="Powered by emaze">
+            </a>
+          </div>
+        </div>
+        <div class="art-piece-card">
+          <a href="https://linktr.ee/Pukumundo" target="_blank" rel="noopener">
+            <img src="https://i.ibb.co/Q5Q3qF0/logo.png" alt="Reveron Art Expo Link">
+          </a>
+          <div class="art-piece-info">
+            <h3>Reveron Art Expo Link</h3>
+            <div class="pill-links">
+              <a href="https://peakd.com/hive-158694/@nahupuku/my-university-unearte-students-making-armando-reveron-reinterpretation-art-nahupuku-puku-2025" target="_blank" rel="noopener">Link 1 · PeakD</a>
+              <a href="https://www.emaze.com/@ALFRIRWWR/uneartereveron1" target="_blank" rel="noopener">Link 2 · Emaze</a>
+              <a href="https://pukumundohive.github.io/art/" target="_blank" rel="noopener">Link 3 · Art Site</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cierres especiales Siglo XXI + Galería Virtual Siglo XXI + Lista visible de 20 enlaces -->
     <section id="especiales-2025">
       <div class="sec-head">
-        <h2>Reinterpretando al S. XXI / Color — UNEARTE 2025</h2>
+        <h2>Reinterpretando al Siglo XXI / Color — UNEARTE 2025</h2>
         <span class="sec-note">Prof. Lic. Nahu Padilla</span>
       </div>
       <div class="video-grid">
@@ -586,7 +604,7 @@
             <iframe src="https://www.youtube.com/embed/hFHrHh8xQQY?si=E2458P2K_MLylWhu" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
           <div class="video-cap">
-            Lenguaje Plástico 2 · Arte S. XXI (2025)<br>
+            Lenguaje Plástico 2 · Arte Siglo XXI (2025)<br>
             <a href="https://www.emaze.com/@ALFRIRWWR/uneartereveron1" target="_blank" rel="noopener">Gallery Link — Armando Reverón Art Expo (Emaze)</a>
           </div>
         </div>
@@ -595,8 +613,31 @@
             <iframe src="https://www.youtube.com/embed/wwZ1Zl5a3IY?si=i-yCAzvYSDT8UUcd" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
           <div class="video-cap">
-            Exposición Final 26/02/2025 · Color / S. XXI<br>
+            Exposición Final 26/02/2025 · Color / Siglo XXI<br>
             <a href="https://www.emaze.com/@ALFOOQZZZ/s-xxi-art" target="_blank" rel="noopener">Gallery Link — Final Artworks 26/02/2025 (Emaze)</a>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://app.emaze.com/@ALFOOQZZZ/s-xxi-art" title="Galería Virtual Siglo XXI — Emaze" allowfullscreen></iframe>
+          </div>
+          <div class="video-cap">
+            Galería Virtual · Arte Siglo XXI (Emaze)<br>
+            <a href="https://app.emaze.com/@ALFOOQZZZ/s-xxi-art" target="_blank" rel="noopener">Abrir en Emaze</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="virtual-panel single" style="margin-top:16px">
+        <div>
+          <div class="emaze-frame">
+            <iframe src="https://app.emaze.com/@ALFOOQZZZ/s-xxi-art" title="Galería Virtual Siglo XXI — Emaze" allowfullscreen></iframe>
+          </div>
+          <div class="emaze-powered">
+            <span>Galería Virtual · Reinterpretando al Siglo XXI / Color — UNEARTE 2025.</span>
+            <a href="https://www.emaze.com" target="_blank" rel="noopener">
+              <img src="https://resources.emaze.com/mypres/css/images/embed.png" alt="Powered by emaze">
+            </a>
           </div>
         </div>
       </div>
@@ -695,6 +736,7 @@
         <a class="logo-card" href="https://peakd.com/c/hive-174578/created" target="_blank" rel="noopener"><img src="https://i.ibb.co/8nRFN7gh/OCD.jpg" alt="OCD"></a>
         <a class="logo-card" href="https://coldbeetrootsoup.com/" target="_blank" rel="noopener"><img src="https://i.ibb.co/d0hq4k7K/logo-done.png" alt="Cold Beet Root Soup"></a>
         <a class="logo-card" href="https://hive.io/" target="_blank" rel="noopener"><img src="https://i.ibb.co/qLYZ1JGp/logo-hive-png.png" alt="Hive Blockchain"></a>
+        <a class="logo-card" href="https://www.tiktok.com/@nahupuku" target="_blank" rel="noopener"><img src="https://images.hive.blog/p/NTy4GV6ooFRmaCXZ8UYgPhoud1kjiNX8QokLEZtbBKLuLWQ9yt7K3o4QCUAmNqVdhKBnR37QGpGmGwMwHt8DxZvFcWjSrgaxmM9wL2YkiVgwXN8h1xxcQ2bRCctNVUa9kipUkFbVUxEHSwgxAEXLUq4Mg85U1fQJfMjhBh34?format=match&mode=fit&width=1536" alt="TikTok @nahupuku"></a>
       </div>
     </section>
 
